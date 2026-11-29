@@ -191,6 +191,20 @@
     });
   }
 
+  // The model gallery (images only): arrows scroll it by one image; hidden at either end. RTL: next = toward the left.
+  var row = document.querySelector('[data-gal]'), prev = document.querySelector('[data-gal-prev]'), next = document.querySelector('[data-gal-next]');
+  if (row && prev && next) {
+    var step = function () { var li = row.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
+    var rtl = getComputedStyle(row).direction === 'rtl';
+    var edges = function () {
+      var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth - 2;
+      prev.disabled = x <= 2; next.disabled = x >= max;
+    };
+    next.addEventListener('click', function () { row.scrollBy({ left: (rtl ? -1 : 1) * step() }); });
+    prev.addEventListener('click', function () { row.scrollBy({ left: (rtl ? 1 : -1) * step() }); });
+    row.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+  }
+
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function (e) { moved(e); once('tel_click'); });
   });
