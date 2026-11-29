@@ -191,18 +191,34 @@
     });
   }
 
-  // The model gallery (images only): arrows scroll it by one image; hidden at either end. RTL: next = toward the left.
-  var row = document.querySelector('[data-gal]'), prev = document.querySelector('[data-gal-prev]'), next = document.querySelector('[data-gal-next]');
-  if (row && prev && next) {
-    var step = function () { var li = row.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
-    var rtl = getComputedStyle(row).direction === 'rtl';
-    var edges = function () {
-      var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth - 2;
-      prev.disabled = x <= 2; next.disabled = x >= max;
+  // The model gallery in the video's place (29.11): auto-advance with a progress line on the active thumbnail,
+  // thumbnails jump, hover pauses, swipe / arrow keys move. No events are sent for it (n8n does not know them).
+  var stage = document.querySelector('[data-stage]');
+  if (stage) {
+    var slides = stage.querySelectorAll('[data-slide]'), thumbs = stage.querySelectorAll('[data-thumb]');
+    var cur = 0, DUR = 3600, timer = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.style.setProperty('--dur', DUR + 'ms');
+    var show = function (n) {
+      n = (n + slides.length) % slides.length;
+      slides[cur].classList.remove('is-on'); thumbs[cur].classList.remove('is-on');
+      cur = n; void thumbs[cur].offsetWidth;            // restart the progress line
+      slides[cur].classList.add('is-on'); thumbs[cur].classList.add('is-on');
     };
-    next.addEventListener('click', function () { row.scrollBy({ left: (rtl ? -1 : 1) * step() }); });
-    prev.addEventListener('click', function () { row.scrollBy({ left: (rtl ? 1 : -1) * step() }); });
-    row.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges();
+    var play = function () { clearInterval(timer); if (!still) timer = setInterval(function () { show(cur + 1); }, DUR); };
+    thumbs.forEach(function (b, k) { b.addEventListener('click', function (e) { moved(e); show(k); play(); }); });
+    stage.addEventListener('mouseenter', function () { clearInterval(timer); stage.classList.add('is-paused'); });
+    stage.addEventListener('mouseleave', function () { stage.classList.remove('is-paused'); show(cur); play(); });
+    var view = stage.querySelector('.stage__view'), x0 = null;
+    view.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+    view.addEventListener('pointerup', function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); play(); }   // swipe left = the next image (RTL too)
+      else { show(cur + 1); play(); }                                   // a tap moves on as well
+    });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { show(cur + 1); play(); } else if (e.key === 'ArrowRight') { show(cur - 1); play(); }
+    });
+    play();
   }
 
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {

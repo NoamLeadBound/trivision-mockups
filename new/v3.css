@@ -81,24 +81,25 @@ html[data-offer=benefit] [data-show=demo], html[data-offer=demo] [data-show=bene
 .cb__done b { display: block; font-size: 20px; }
 .cb__done p { color: var(--muted); margin-top: 4px; }
 
-/* the video */
-.vid { justify-self: center; position: relative; height: min(74svh, 640px); aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .45); border: 1px solid var(--rule); }
-.vid video { width: 100%; height: 100%; object-fit: cover; }
-.vid__sound { position: absolute; inset-inline-start: 12px; bottom: 12px; padding: 8px 12px; border-radius: 999px; border: 0; background: rgb(14 27 41 / .72); color: #fafafa; font: 500 14px var(--he); cursor: pointer; backdrop-filter: blur(6px); }
-
-/* the model gallery: images only (Aviad 29.11), peeks under the first screen; swipe on a phone */
-.gal { position: relative; padding-block: 4px 22px; }
-.gal__row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  scrollbar-width: none; overscroll-behavior-x: contain; }
-.gal__row::-webkit-scrollbar { display: none; }
-.gal__row li { flex: 0 0 calc((100% - 3 * 14px) / 4.3); scroll-snap-align: start; }
-.gal__row img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; background: #ececec; }
-.gal__nav { position: absolute; top: calc(50% - 30px); width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
-  background: rgb(14 27 41 / .72); color: #fafafa; font: 300 26px/1 var(--la); backdrop-filter: blur(6px);
-  direction: ltr; unicode-bidi: isolate; }   /* RTL would mirror ‹ › and point them the wrong way */
-.gal__nav--prev { right: 10px; }   /* RTL page: the start is on the right */
-.gal__nav--next { left: 10px; }    /* more images wait on the left */
-.gal__nav[disabled] { opacity: 0; pointer-events: none; }
+/* the model gallery in the video's place (29.11): a big image that changes on its own (fade + a slow settle),
+   thumbnails to jump, a progress line on the active one, pause on hover, swipe on a phone. Images only (Aviad). */
+.stage { justify-self: center; width: min(560px, calc(100svh - 250px)); }
+.stage__view { position: relative; aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: #ececec;
+  box-shadow: 0 30px 80px rgb(0 0 0 / .45); border: 1px solid var(--rule); touch-action: pan-y; cursor: grab; }
+.stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06);
+  transition: opacity .8s ease, transform 4.2s cubic-bezier(.2,.6,.2,1); }
+.stage__img.is-on { opacity: 1; transform: scale(1); }
+.stage__thumbs { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.thumb { position: relative; flex: 0 0 auto; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 10px; overflow: hidden;
+  background: #ececec; cursor: pointer; opacity: .5; transition: opacity .2s ease, transform .2s ease; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { opacity: .85; transform: translateY(-2px); }
+.thumb.is-on { opacity: 1; outline: 2px solid #fafafa; outline-offset: 2px; }
+.thumb__bar { position: absolute; inset-inline-start: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); }
+.thumb.is-on .thumb__bar { animation: stage-fill var(--dur, 3.6s) linear forwards; }
+.stage.is-paused .thumb.is-on .thumb__bar { animation-play-state: paused; }
+@keyframes stage-fill { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .stage__img { transition: opacity .2s; transform: none; } .thumb.is-on .thumb__bar { animation: none; } }
 
 /* logos */
 .trust { display: flex; align-items: center; gap: clamp(14px, 3vw, 36px); flex-wrap: wrap; padding-block: 14px 16px; border-top: 1px solid var(--rule); }
@@ -107,11 +108,10 @@ html[data-offer=benefit] [data-show=demo], html[data-offer=demo] [data-show=bene
 .trust img { height: var(--h); width: auto; filter: brightness(0) invert(1); opacity: .62; }
 
 @media (max-width: 860px) {
-  .gal__row { gap: 10px; }
-  .gal__row li { flex: 0 0 78%; scroll-snap-align: center; }
-  .gal__nav { display: none; }
+  .stage { order: 2; width: 100%; }
+  .stage__thumbs { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; }
+  .thumb { width: 48px; height: 48px; }
   .main { grid-template-columns: 1fr; }
-  .vid { order: 2; height: auto; width: min(320px, 78vw); }
   .cb__row, .cb.no-token .cb__row { grid-template-columns: 1fr; }
   .hdr__tel { display: none; }
 }
@@ -130,7 +130,6 @@ html[data-offer=benefit] [data-show=demo], html[data-offer=demo] [data-show=bene
   .chip span { padding: 5px 11px; font-size: 14px; }
   .btn { min-height: 44px; }
   .cb__go { margin-top: 10px; }
-  .vid { height: min(70svh, 560px); }
   .trust { padding-block: 10px 12px; }
   .trust img { height: calc(var(--h) * .85); }
 }
