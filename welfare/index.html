@@ -31,31 +31,67 @@
       </ol>
 
       <div class="cb" data-callback>
-        <form novalidate>
-          <p class="cb__title"><span data-show="demo">מתי נוח לדבר?</span><span data-show="benefit">לקבל את הקוד</span></p>
-          <p class="cb__sub"><span data-show="demo">חמש דקות בטלפון עם אביעד, ומשם מתאמים הדגמה.</span><span data-show="benefit">אביעד יחזור עם הקוד ועם כל הפרטים.</span></p>
-          <div class="cb__row">
-            <input type="text" name="name" autocomplete="name" placeholder="שם" aria-label="שם">
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="טלפון" aria-label="טלפון" required>
-            <input class="cb__company" type="text" name="company" autocomplete="organization" placeholder="חברה" aria-label="חברה">
-          </div>
-          <fieldset><legend>מתי לחזור?</legend>
-            <div class="chips" data-days><label class="chip"><input type="radio" name="day" value="asap" data-label="כמה שיותר מהר" checked><span>כמה שיותר מהר</span></label></div>
-          </fieldset>
-          <fieldset><legend>באיזה שעות?</legend><div class="chips"><label class="chip"><input type="radio" name="window" value="9:00-12:00"><span><bdi>9:00-12:00</bdi></span></label><label class="chip"><input type="radio" name="window" value="12:00-15:00"><span><bdi>12:00-15:00</bdi></span></label><label class="chip"><input type="radio" name="window" value="15:00-18:00"><span><bdi>15:00-18:00</bdi></span></label></div></fieldset>
-          <div class="cb__go">
-            <button class="btn" type="submit"><span data-show="demo">תתקשרו אליי</span><span data-show="benefit">אני רוצה את הקוד</span></button>
+        <!-- 1.12 (Noam, skill client-landing-pages stage 2 «Contact»): a step-by-step questionnaire, one question per screen,
+             answers are buttons and a tap moves on, a laptop that gains a screen with each answer, the phone LAST
+             (name + phone only without a personal link). Every answer reaches n8n in the words the visitor saw. -->
+        <div class="qz__head">
+          <svg class="qz__art" data-art data-at="0" viewBox="0 0 132 64" aria-hidden="true">
+            <rect class="qz__scr s3" x="44" y="1" width="44" height="17" rx="2"/>
+            <rect class="qz__scr s1" x="4" y="21" width="34" height="27" rx="2"/>
+            <rect class="qz__scr s2" x="94" y="21" width="34" height="27" rx="2"/>
+            <rect class="qz__main" x="42" y="21" width="48" height="31" rx="2.5"/>
+            <path class="qz__base" d="M34 54h64l5 7H29z"/>
+          </svg>
+          <p class="cb__title">לקבל את הקוד</p>
+          <p class="cb__sub">3 שאלות קצרות, ואביעד חוזר אליכם עם הקוד.</p>
+        </div>
+        <div class="qz__meta"><span data-count>שאלה 1 מתוך 3</span><button class="qz__back" type="button" data-back hidden>חזרה</button></div>
+        <div class="qz__bar" aria-hidden="true"><i></i></div>
+        <form novalidate data-wizard>
+          <section class="qz__step" data-step="interest" data-q="מה הכי מעניין אתכם?">
+            <p class="qz__q">מה הכי מעניין אתכם?</p>
+            <div class="qz__opts" data-cols="1">
+              <button type="button" data-opt="benefit">קוד הטבה לעובדים</button>
+              <button type="button" data-opt="company">הזמנה לכל הצוות דרך החברה</button>
+              <button type="button" data-opt="both">גם וגם</button>
+            </div>
+          </section>
+          <section class="qz__step" data-step="size" data-q="כמה עובדים יש אצלכם?" hidden>
+            <p class="qz__q">כמה עובדים יש אצלכם?</p>
+            <div class="qz__opts" data-cols="2">
+              <button type="button" data-opt="lt20">עד 20</button>
+              <button type="button" data-opt="20-100">20 עד 100</button>
+              <button type="button" data-opt="100-500">100 עד 500</button>
+              <button type="button" data-opt="500+">יותר מ-500</button>
+            </div>
+          </section>
+          <section class="qz__step" data-step="when" data-q="מתי נוח שאביעד יחזור אליכם?" hidden>
+            <p class="qz__q">מתי נוח שאביעד יחזור אליכם?</p>
+            <div class="qz__opts" data-cols="2">
+              <button type="button" data-opt="asap">כמה שיותר מהר</button>
+              <button type="button" data-opt="today">היום</button>
+              <button type="button" data-opt="tomorrow">מחר</button>
+              <button type="button" data-opt="week">במהלך השבוע</button>
+            </div>
+          </section>
+          <section class="qz__step" data-step="contact" data-q="לאיזה מספר לחזור?" hidden>
+            <p class="qz__q">לאיזה מספר לחזור עם הקוד?</p>
+            <div class="qz__fields">
+              <input class="qz__name" type="text" name="name" autocomplete="name" placeholder="שם" aria-label="שם">
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="טלפון" aria-label="טלפון" required data-focus>
+            </div>
+            <button class="btn" type="submit">שלחו לי את הקוד</button>
             <span class="cb__or">או עכשיו: <a href="tel:+972522047906"><bdi>052-204-7906</bdi></a></span>
-          </div>
+          </section>
           <p class="cb__err" role="alert"></p>
-          <p class="cb__b2b">מזמינים לכל הצוות דרך החברה? נעשה לכם מחיר מיוחד עוד יותר.</p>
         </form>
-        <div class="cb__done" role="status"><b>תודה, קיבלנו.</b><p>אביעד יתקשר <span data-when></span>.</p></div>
+        <div class="cb__done" role="status"><b>תודה, קיבלנו.</b><p>אביעד יחזור אליכם <span data-when></span> עם הקוד.</p></div>
+        <p class="cb__b2b">מזמינים לכל הצוות דרך החברה? נעשה לכם מחיר מיוחד עוד יותר.</p>
       </div>
     </div>
 
     <div class="stage" data-stage aria-roledescription="carousel" aria-label="הדגמים">
-      <div class="stage__view"><figure class="stage__slide is-on" data-slide="0"><img class="stage__img" src="../assets/v3/gallery/g1.jpg" alt="לפטופ עם מסך TriVision נוסף לצדו" width="900" height="900" decoding="async"><span class="stage__badge" aria-hidden="true"><bdi>-25%</bdi></span><figcaption class="stage__cap"><span class="cap__model">Dual Screen P5</span><span class="cap__deal"><span class="cap__now"><bdi>₪1,031</bdi></span><span class="cap__lbl">עם הקוד</span><span class="cap__was">במקום <s><bdi>₪1,374</bdi></s></span></span></figcaption></figure><figure class="stage__slide" data-slide="1"><img class="stage__img" src="../assets/v3/gallery/g2.jpg" alt="לפטופ עם שני מסכי TriVision שנפתחים לצדדים" width="900" height="900" decoding="async" loading="lazy"><span class="stage__badge" aria-hidden="true"><bdi>-25%</bdi></span><figcaption class="stage__cap"><span class="cap__model">Tri Screen S2 Pro</span><span class="cap__deal"><span class="cap__now">מ־<bdi>₪1,838</bdi></span><span class="cap__lbl">עם הקוד</span><span class="cap__was">במקום <s><bdi>₪2,449.90</bdi></s></span></span></figcaption></figure><figure class="stage__slide" data-slide="2"><img class="stage__img" src="../assets/v3/gallery/g3.jpg" alt="לפטופ עם שלושה מסכי TriVision מסביב" width="900" height="900" decoding="async" loading="lazy"><span class="stage__badge" aria-hidden="true"><bdi>-25%</bdi></span><figcaption class="stage__cap"><span class="cap__model">Quad-Screen S8</span><span class="cap__deal"><span class="cap__now">מ־<bdi>₪2,063</bdi></span><span class="cap__lbl">עם הקוד</span><span class="cap__was">במקום <s><bdi>₪2,750</bdi></s></span></span></figcaption></figure><figure class="stage__slide" data-slide="3"><img class="stage__img" src="../assets/v3/gallery/g4.jpg" alt="שלושה מסכים של TriVision על מעמד מעל הלפטופ" width="900" height="900" decoding="async" loading="lazy"><span class="stage__badge" aria-hidden="true"><bdi>-25%</bdi></span><figcaption class="stage__cap"><span class="cap__model">TriVision Pro Max 15.6</span><span class="cap__deal"><span class="cap__now"><bdi>₪2,588</bdi></span><span class="cap__lbl">עם הקוד</span><span class="cap__was">במקום <s><bdi>₪3,450</bdi></s></span></span></figcaption></figure><figure class="stage__slide" data-slide="4"><img class="stage__img" src="../assets/v3/gallery/g5.jpg" alt="מסך TriVision נייד שעומד לצד הלפטופ" width="900" height="900" decoding="async" loading="lazy"><span class="stage__badge" aria-hidden="true"><bdi>-25%</bdi></span><figcaption class="stage__cap"><span class="cap__model">Single Boost 15</span><span class="cap__deal"><span class="cap__now"><bdi>₪749</bdi></span><span class="cap__lbl">עם הקוד</span><span class="cap__was">במקום <s><bdi>₪998</bdi></s></span></span></figcaption></figure><figure class="stage__slide" data-slide="5"><img class="stage__img" src="../assets/v3/gallery/g6.jpg" alt="שני מסכים גדולים של TriVision לצד לפטופ" width="900" height="900" decoding="async" loading="lazy"><span class="stage__badge" aria-hidden="true"><bdi>-25%</bdi></span><figcaption class="stage__cap"><span class="cap__model">Tri Screen S2 Pro</span><span class="cap__deal"><span class="cap__now">מ־<bdi>₪1,838</bdi></span><span class="cap__lbl">עם הקוד</span><span class="cap__was">במקום <s><bdi>₪2,449.90</bdi></s></span></span></figcaption></figure><figure class="stage__slide" data-slide="6"><img class="stage__img" src="../assets/v3/gallery/g7.jpg" alt="לפטופ עם שני מסכי TriVision ולוחות נתונים" width="900" height="900" decoding="async" loading="lazy"><span class="stage__badge" aria-hidden="true"><bdi>-25%</bdi></span><figcaption class="stage__cap"><span class="cap__model">Tri Screen S2 Air</span><span class="cap__deal"><span class="cap__now"><bdi>₪1,425</bdi></span><span class="cap__lbl">עם הקוד</span><span class="cap__was">במקום <s><bdi>₪1,899</bdi></s></span></span></figcaption></figure></div>
+      <div class="stage__view"><figure class="stage__slide is-on" data-slide="0"><img class="stage__img" src="../assets/v3/gallery/g1.jpg" alt="לפטופ עם מסך TriVision נוסף לצדו" width="900" height="900" decoding="async"><figcaption class="stage__cap"><span class="cap__main"><span class="cap__model">Dual Screen P5</span><span class="cap__was">במקום <s><bdi>₪1,374</bdi></s></span><span class="cap__deal"><span class="cap__now"><bdi>₪1,031</bdi></span><span class="cap__lbl">עם הקוד</span></span><span class="cap__save">חוסכים <bdi>₪343</bdi></span></span><span class="cap__off" aria-hidden="true"><b><bdi>-25%</bdi></b><small>קוד הטבה</small></span></figcaption></figure><figure class="stage__slide" data-slide="1"><img class="stage__img" src="../assets/v3/gallery/g2.jpg" alt="לפטופ עם שני מסכי TriVision שנפתחים לצדדים" width="900" height="900" decoding="async" loading="lazy"><figcaption class="stage__cap"><span class="cap__main"><span class="cap__model">Tri Screen S2 Pro</span><span class="cap__was">במקום <s><bdi>₪2,449.90</bdi></s></span><span class="cap__deal"><span class="cap__now"><small>מ־</small><bdi>₪1,838</bdi></span><span class="cap__lbl">עם הקוד</span></span><span class="cap__save">חוסכים לפחות <bdi>₪611</bdi></span></span><span class="cap__off" aria-hidden="true"><b><bdi>-25%</bdi></b><small>קוד הטבה</small></span></figcaption></figure><figure class="stage__slide" data-slide="2"><img class="stage__img" src="../assets/v3/gallery/g3.jpg" alt="לפטופ עם שלושה מסכי TriVision מסביב" width="900" height="900" decoding="async" loading="lazy"><figcaption class="stage__cap"><span class="cap__main"><span class="cap__model">Quad-Screen S8</span><span class="cap__was">במקום <s><bdi>₪2,750</bdi></s></span><span class="cap__deal"><span class="cap__now"><small>מ־</small><bdi>₪2,063</bdi></span><span class="cap__lbl">עם הקוד</span></span><span class="cap__save">חוסכים לפחות <bdi>₪687</bdi></span></span><span class="cap__off" aria-hidden="true"><b><bdi>-25%</bdi></b><small>קוד הטבה</small></span></figcaption></figure><figure class="stage__slide" data-slide="3"><img class="stage__img" src="../assets/v3/gallery/g4.jpg" alt="שלושה מסכים של TriVision על מעמד מעל הלפטופ" width="900" height="900" decoding="async" loading="lazy"><figcaption class="stage__cap"><span class="cap__main"><span class="cap__model">TriVision Pro Max 15.6</span><span class="cap__was">במקום <s><bdi>₪3,450</bdi></s></span><span class="cap__deal"><span class="cap__now"><bdi>₪2,588</bdi></span><span class="cap__lbl">עם הקוד</span></span><span class="cap__save">חוסכים <bdi>₪862</bdi></span></span><span class="cap__off" aria-hidden="true"><b><bdi>-25%</bdi></b><small>קוד הטבה</small></span></figcaption></figure><figure class="stage__slide" data-slide="4"><img class="stage__img" src="../assets/v3/gallery/g5.jpg" alt="מסך TriVision נייד שעומד לצד הלפטופ" width="900" height="900" decoding="async" loading="lazy"><figcaption class="stage__cap"><span class="cap__main"><span class="cap__model">Single Boost 15</span><span class="cap__was">במקום <s><bdi>₪998</bdi></s></span><span class="cap__deal"><span class="cap__now"><bdi>₪749</bdi></span><span class="cap__lbl">עם הקוד</span></span><span class="cap__save">חוסכים <bdi>₪249</bdi></span></span><span class="cap__off" aria-hidden="true"><b><bdi>-25%</bdi></b><small>קוד הטבה</small></span></figcaption></figure><figure class="stage__slide" data-slide="5"><img class="stage__img" src="../assets/v3/gallery/g6.jpg" alt="שני מסכים גדולים של TriVision לצד לפטופ" width="900" height="900" decoding="async" loading="lazy"><figcaption class="stage__cap"><span class="cap__main"><span class="cap__model">Tri Screen S2 Pro</span><span class="cap__was">במקום <s><bdi>₪2,449.90</bdi></s></span><span class="cap__deal"><span class="cap__now"><small>מ־</small><bdi>₪1,838</bdi></span><span class="cap__lbl">עם הקוד</span></span><span class="cap__save">חוסכים לפחות <bdi>₪611</bdi></span></span><span class="cap__off" aria-hidden="true"><b><bdi>-25%</bdi></b><small>קוד הטבה</small></span></figcaption></figure><figure class="stage__slide" data-slide="6"><img class="stage__img" src="../assets/v3/gallery/g7.jpg" alt="לפטופ עם שני מסכי TriVision ולוחות נתונים" width="900" height="900" decoding="async" loading="lazy"><figcaption class="stage__cap"><span class="cap__main"><span class="cap__model">Tri Screen S2 Air</span><span class="cap__was">במקום <s><bdi>₪1,899</bdi></s></span><span class="cap__deal"><span class="cap__now"><bdi>₪1,425</bdi></span><span class="cap__lbl">עם הקוד</span></span><span class="cap__save">חוסכים <bdi>₪474</bdi></span></span><span class="cap__off" aria-hidden="true"><b><bdi>-25%</bdi></b><small>קוד הטבה</small></span></figcaption></figure></div>
       <div class="stage__thumbs" role="tablist" aria-label="בחירת דגם"><button class="thumb is-on" type="button" role="tab" aria-label="Dual Screen P5" data-thumb="0"><img src="../assets/v3/gallery/g1.jpg" alt="" width="900" height="900" decoding="async"><i class="thumb__bar"></i></button><button class="thumb" type="button" role="tab" aria-label="Tri Screen S2 Pro" data-thumb="1"><img src="../assets/v3/gallery/g2.jpg" alt="" width="900" height="900" decoding="async"><i class="thumb__bar"></i></button><button class="thumb" type="button" role="tab" aria-label="Quad-Screen S8" data-thumb="2"><img src="../assets/v3/gallery/g3.jpg" alt="" width="900" height="900" decoding="async"><i class="thumb__bar"></i></button><button class="thumb" type="button" role="tab" aria-label="TriVision Pro Max 15.6" data-thumb="3"><img src="../assets/v3/gallery/g4.jpg" alt="" width="900" height="900" decoding="async"><i class="thumb__bar"></i></button><button class="thumb" type="button" role="tab" aria-label="Single Boost 15" data-thumb="4"><img src="../assets/v3/gallery/g5.jpg" alt="" width="900" height="900" decoding="async"><i class="thumb__bar"></i></button><button class="thumb" type="button" role="tab" aria-label="Tri Screen S2 Pro" data-thumb="5"><img src="../assets/v3/gallery/g6.jpg" alt="" width="900" height="900" decoding="async"><i class="thumb__bar"></i></button><button class="thumb" type="button" role="tab" aria-label="Tri Screen S2 Air" data-thumb="6"><img src="../assets/v3/gallery/g7.jpg" alt="" width="900" height="900" decoding="async"><i class="thumb__bar"></i></button></div>
     </div>
   </main>
