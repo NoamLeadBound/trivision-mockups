@@ -13,7 +13,8 @@
  * Every event carries the visit's running totals (active seconds, deepest scroll %), so the last event
  * of a visit is its summary. Events:
  *   visit · scroll_30/60/90 · time_20/60/180 (active seconds) · video_play/50/90 · form_seen ·
- *   form_started · callback (+ what was typed) · video_sound · tel_click · leave (tab hidden; at most every 30 s)
+ *   form_started · form_step (+ question and answer) · contact_view · callback (+ the phone and the answers) ·
+ *   video_sound · tel_click · leave (tab hidden; at most every 30 s)
  * Tracking never breaks the page: every send is a fire-and-forget beacon inside try/catch.
  */
 (function () {
@@ -23,7 +24,7 @@
   var qs = new URLSearchParams(location.search);
   var token = (qs.get('t') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || null;
   var o = qs.get('o');   // 29.11: the coupon is the offer; ?o=demo only for a link sent by hand
-  var OFFER = (o === 'benefit' || o === 'demo') ? o : (H.getAttribute('data-offer') || 'benefit');
+  var OFFER = 'benefit';   // 30.11 (Noam): the coupon is the only offer, ?o=demo is gone
   H.setAttribute('data-offer', OFFER);
   var sid = Math.random().toString(36).slice(2, 10);   // one page load = one visit
   var sent = {};
@@ -134,62 +135,77 @@
     });
   });
 
-  // Day chips: "as soon as possible" + today (before 15:00) and the next working days (Sun-Thu), three in all.
-  var DAYS = ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'];
-  function iso(x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
-  var box = document.querySelector('[data-days]');
-  if (box) {
-    var d = new Date(), out = [], add = 0;
-    if (d.getHours() < 15 && d.getDay() <= 4) out.push({ v: iso(d), l: 'היום' });
-    while (out.length < 3) {
-      add += 1; var n = new Date(d.getFullYear(), d.getMonth(), d.getDate() + add);
-      if (n.getDay() > 4) continue;
-      out.push({ v: iso(n), l: add === 1 ? 'מחר' : 'יום ' + DAYS[n.getDay()] + ' ' + n.getDate() + '.' + (n.getMonth() + 1) });
-    }
-    out.forEach(function (o) {
-      var lab = document.createElement('label'); lab.className = 'chip';
-      lab.innerHTML = '<input type="radio" name="day"><span></span>';
-      var inp = lab.querySelector('input'); inp.value = o.v; inp.setAttribute('data-label', o.l);
-      lab.querySelector('span').textContent = o.l; box.appendChild(lab);
-    });
-  }
-
-  // The call-back form (replaces the WhatsApp form): seen, started, callback with what was typed.
+  // The questionnaire (1.12, skill client-landing-pages stage 2): one question per screen, a tap moves on, the phone last.
+  // Events: form_started (first answer) · form_step {step, answer, q, a, qa} with the words the visitor saw ·
+  // contact_view (reached the phone step: the warmest 🟠 if they stop there) · callback {name, phone, day_label, offer, qa}.
+  (function () {   // own scope: the gallery below has its own `show`, a shared one broke the questionnaire (1.12)
   var card = document.querySelector('[data-callback]');
   if (card) {
     var f = card.querySelector('form'), err = card.querySelector('.cb__err');
-    if (!token) card.classList.add('no-token');   // no personal link: ask for the company too
+    var steps = [].slice.call(f.querySelectorAll('.qz__step')), at = 0, answers = {}, said = {};
+    var count = card.querySelector('[data-count]'), back = card.querySelector('[data-back]'), art = card.querySelector('[data-art]');
+    var QN = steps.length - 1;   // the questions; the last step is the phone
+    if (!token) card.classList.add('no-token');   // no personal link: ask for the name too
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en, io) {
         if (en.some(function (x) { return x.isIntersecting; })) { once('form_seen'); if (sent.form_seen) io.disconnect(); }
       }, { threshold: 0.4 }).observe(card);
     }
-    f.addEventListener('input', function () { once('form_started'); });
+    var qa = function () {
+      return steps.filter(function (st) { return said[st.getAttribute('data-step')]; })
+        .map(function (st) { var w = said[st.getAttribute('data-step')]; return w[0] + ' ' + w[1]; }).join(' · ');
+    };
+    var show = function (i) {
+      at = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach(function (st, j) { st.hidden = j !== at; });
+      card.style.setProperty('--p', (at / QN).toFixed(3));
+      if (art) art.setAttribute('data-at', String(Math.min(at, QN)));
+      if (count) count.textContent = at < QN ? 'שאלה ' + (at + 1) + ' מתוך ' + QN : 'שלב אחרון';
+      if (back) back.hidden = at === 0;
+      err.textContent = '';
+      if (steps[at].getAttribute('data-step') === 'contact') {
+        once('contact_view', { qa: qa() });
+        var ph = f.elements.phone; if (ph && !matchMedia('(max-width: 860px)').matches) { try { ph.focus({ preventScroll: true }); } catch (e2) { /* old browser */ } }
+      }
+    };
+    f.querySelectorAll('[data-opt]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        moved(e);
+        var st = b.closest('.qz__step'), key = st.getAttribute('data-step');
+        st.querySelectorAll('[data-opt]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        answers[key] = b.getAttribute('data-opt'); said[key] = [st.getAttribute('data-q'), b.textContent.trim()];
+        once('form_started');
+        post('form_step', { step: key, answer: answers[key], q: said[key][0], a: said[key][1], qa: qa() });
+        setTimeout(function () { show(steps.indexOf(st) + 1); }, 240);
+      });
+    });
+    if (back) back.addEventListener('click', function () { show(at - 1); });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); moved(e);
+      if (steps[at].getAttribute('data-step') !== 'contact') return;
       var phone = (f.elements.phone.value || '').trim(), digits = phone.replace(/\D/g, '');
       var okPhone = /^(0\d{8,9}|972\d{8,9})$/.test(digits);
       f.elements.phone.setAttribute('aria-invalid', okPhone ? 'false' : 'true');
-      if (!okPhone) { err.textContent = 'צריך מספר טלפון כדי שנוכל לחזור.'; f.elements.phone.focus(); return; }
+      if (!okPhone) { err.textContent = 'צריך מספר טלפון כדי שנוכל לחזור עם הקוד.'; f.elements.phone.focus(); return; }
+      var name = (f.elements.name.value || '').trim().slice(0, 80);
+      if (!token && !name) { err.textContent = 'ומה השם? כדי שאביעד ידע למי הוא חוזר.'; f.elements.name.focus(); return; }
       err.textContent = '';
-      var day = f.querySelector('input[name=day]:checked'), win = f.querySelector('input[name=window]:checked');
-      var data = {
-        name: (f.elements.name.value || '').trim().slice(0, 80), phone: phone.slice(0, 20),
-        company: (f.elements.company.value || '').trim().slice(0, 80),
-        day: day ? day.value : 'asap', day_label: day ? day.getAttribute('data-label') : 'כמה שיותר מהר',
-        window: win ? win.value : '', offer: OFFER
-      };
-      var btn = f.querySelector('button'); btn.disabled = true;
+      var when = said.when ? said.when[1] : 'כמה שיותר מהר';
+      var data = { name: name, phone: phone.slice(0, 20), company: '', day: answers.when || 'asap', day_label: when, window: '', offer: OFFER, qa: qa() };
+      var btn = f.querySelector('button[type=submit]'); btn.disabled = true;
       if (sent.callback || post('callback', data)) {
         sent.callback = true;
-        card.querySelector('[data-when]').textContent = data.day === 'asap' ? 'בהקדם' : data.day_label + (data.window ? ', ' + data.window : '');
+        card.querySelector('[data-when]').textContent = answers.when === 'asap' || !answers.when ? 'בהקדם' : when;
+        card.style.setProperty('--p', '1'); if (art) art.setAttribute('data-at', String(QN + 1));
         card.classList.add('is-done');
       } else {
         btn.disabled = false;
         err.textContent = 'משהו לא עבד בשליחה. אפשר להתקשר ישר: 052-204-7906';
       }
     });
+    show(0);
   }
+  })();
 
   // The model gallery in the video's place (29.11): auto-advance with a progress line on the active thumbnail,
   // thumbnails jump, hover pauses, swipe / arrow keys move. No events are sent for it (n8n does not know them).
