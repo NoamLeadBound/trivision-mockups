@@ -240,4 +240,8 @@
   document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
     a.addEventListener('click', function (e) { moved(e); once('tel_click'); });
   });
+  // 6.12: WhatsApp to Aviad. n8n sends the 🟢 alert at once for a wa_click (the v2 WhatsApp path).
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { moved(e); once('wa_click'); });
+  });
 })();
