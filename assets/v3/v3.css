@@ -43,6 +43,13 @@ bdi { white-space: nowrap; }
 .hdr__tel .ico { color: var(--accent); width: 16px; height: 16px; }
 .hdr__tel bdi { font-weight: 700; letter-spacing: .01em; }
 .hdr__tel:hover { background: rgb(110 193 255 / .22); border-color: var(--accent); }
+/* 6.12: WhatsApp next to the phone; the glyph in WhatsApp green, the button stays in the page's own style */
+.ico--wa { fill: #25d366; stroke: none; }
+.hdr__acts { display: inline-flex; align-items: center; gap: 8px; }
+.hdr__wa { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--rule-strong); border-radius: 999px;
+  color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; transition: background-color .15s, border-color .15s; }
+.hdr__wa .ico { width: 17px; height: 17px; }
+.hdr__wa:hover { background: rgb(37 211 102 / .12); border-color: #25d366; }
 
 /* main grid: the copy and the form centred in their column, the gallery beside them */
 .main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding-block: clamp(8px, 2vh, 24px); }
@@ -73,6 +80,15 @@ h1 { font: 800 clamp(34px, 4vw, 58px)/1.06 var(--he); letter-spacing: -0.02em; t
 .team__call { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 12px; background: var(--accent);
   color: var(--accent-ink); text-decoration: none; box-shadow: 0 10px 26px rgb(110 193 255 / .22); transition: background-color .15s, transform .15s; }
 .team__call:hover { background: #8fd0ff; transform: translateY(-1px); }
+.team__acts { flex: none; display: flex; align-items: stretch; gap: 8px; }
+.team:has(.team__wa) .team__ico { display: none; }   /* 6.12: room for WhatsApp; the text keeps two lines */
+.team:has(.team__wa) { padding-inline-start: 18px; }
+.team__txt b { white-space: nowrap; }
+.team__wa { display: inline-grid; place-items: center; width: 50px; border-radius: 12px; border: 1px solid var(--rule-strong);
+  background: rgb(246 249 252 / .04); text-decoration: none; color: var(--ink); transition: background-color .15s, border-color .15s; }
+.team__wa .ico { width: 24px; height: 24px; }
+.team__wa span { display: none; }
+.team__wa:hover { background: rgb(37 211 102 / .12); border-color: #25d366; }
 .team__call > span { display: grid; line-height: 1.15; text-align: start; }
 .team__call small { font-size: 12px; font-weight: 600; opacity: .8; }
 .team__call bdi { font-size: 16px; font-weight: 800; letter-spacing: .01em; }
@@ -226,7 +242,12 @@ html[data-offer=benefit] [data-show=demo], html[data-offer=demo] [data-show=bene
   .team__ico { display: none; }
   .team__txt { flex-basis: 100%; }
   .team__txt b { font-size: 20px; } .team__txt span { font-size: 18px; }
-  .team__call { width: 100%; justify-content: center; padding: 11px 16px; }
+  .team__acts { width: 100%; }
+  .team__call { flex: 1.4; justify-content: center; padding: 11px 16px; }
+  .team__wa { flex: 1; width: auto; display: inline-flex; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; }
+  .team__wa span { display: inline; }
+  .hdr__acts { gap: 6px; }
+  .hdr__wa { padding: 7px 10px; }
   .team__call > span { text-align: center; }
   .main { grid-template-columns: 1fr; gap: 28px; padding-block: 4px 20px; }
   h1 { font-size: clamp(32px, 9vw, 44px); }
