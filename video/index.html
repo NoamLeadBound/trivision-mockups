@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-page="video" data-endpoint="https://bennivbee.app.n8n.cloud/webhook/trivision-lp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TriVision · ככה זה עובד</title>
+<meta name="description" content="מסך נייד שמתחבר ללפטופ בכבל אחד ומוסיף לו עד שלושה מסכים.">
+<meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="TriVision">
+<meta property="og:title" content="TriVision · ככה זה עובד"><meta property="og:image" content="https://go.triviewtech.com/assets/img/poster-master.jpg">
+<link rel="icon" href="../assets/brand/icon-navy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=swap">
+<style>
+:root { --paper:#0b1826; --panel:#11233a; --ink:#f6f9fc; --muted:#9eb0c2; --accent:#6ec1ff; --accent-ink:#062238;
+  --rule:rgb(246 249 252 / .12); --rule-strong:rgb(246 249 252 / .42); --he:"Noto Sans Hebrew","Heebo",system-ui,sans-serif; color-scheme:dark; }
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; color:var(--ink); font:400 17px/1.55 var(--he); -webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 620px at 50% 30%, rgb(110 193 255 / .11), transparent 62%), var(--paper); }
+img,video { display:block; max-width:100%; }
+h1,p,ul { margin:0; padding:0; } ul { list-style:none; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+.page { max-width:1120px; margin-inline:auto; padding:0 clamp(16px,4vw,40px) 40px; }
+.hdr { display:flex; align-items:center; justify-content:space-between; height:64px; }
+.logo { display:inline-flex; align-items:center; gap:12px; }
+.logo img { filter:brightness(0) invert(1); } .logo__icon { height:28px; width:auto; } .logo__word { height:18px; width:auto; }
+.tel { display:inline-flex; align-items:center; gap:8px; color:var(--muted); text-decoration:none; font-weight:500; font-size:15px; }
+.tel:hover { color:var(--ink); }
+.main { display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:center; margin-top:12px; }
+.copy { text-align:center; }
+.hero { margin:0 0 4px; }
+h1 { font-size:clamp(28px,4.4vw,44px); line-height:1.15; font-weight:800; letter-spacing:-.01em; }
+.sub { color:var(--muted); margin-top:10px; font-size:clamp(16px,2vw,19px); }
+.vid { position:relative; border-radius:18px; overflow:hidden; border:1px solid var(--rule); background:#000;
+  box-shadow:0 30px 80px -30px rgb(0 0 0 / .7); aspect-ratio:9/16; height:min(76svh,640px); }
+.vid video { width:100%; height:100%; object-fit:contain; }
+.cb { margin:22px auto 0; max-width:560px; background:var(--panel); border:1px solid var(--rule); border-radius:14px; padding:22px; }
+.cb h2 { margin:0 0 4px; font-size:20px; font-weight:700; text-align:center; }
+.cb .hint { color:var(--muted); text-align:center; font-size:15px; margin-bottom:16px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .f-company { grid-column:1 / -1; }
+.has-token .f-name, .has-token .f-company { display:none; } .has-token .row { grid-template-columns:1fr; }
+label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; }
+input { width:100%; font:inherit; color:var(--ink); background:#0c1b2c; border:1px solid var(--rule-strong); border-radius:10px; padding:11px 12px; }
+input[aria-invalid="true"] { border-color:#ff8a8a; }
+input[type=tel] { direction:ltr; text-align:right; }
+.btn { width:100%; margin-top:14px; font:inherit; font-weight:700; font-size:18px; color:var(--accent-ink); background:var(--accent);
+  border:0; border-radius:10px; padding:13px; cursor:pointer; }
+.btn:hover { filter:brightness(1.06); } .btn[disabled] { opacity:.6; cursor:default; }
+.err { color:#ff8a8a; min-height:1.4em; font-size:14px; text-align:center; margin-top:8px; }
+.done { display:none; text-align:center; padding:8px 0; } .done b { display:block; font-size:22px; margin-bottom:4px; }
+.is-done form { display:none; } .is-done .done { display:block; }
+.logos { margin-top:24px; text-align:center; }
+.logos p { color:var(--muted); font-size:13px; margin-bottom:12px; }
+.logos ul { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px 30px; }
+.logos img { height:var(--h); width:auto; filter:brightness(0) invert(1); opacity:.6; }
+@media (max-width:860px) { .main { grid-template-columns:1fr; } .vid { height:auto; width:min(100%,380px); margin-inline:auto; }
+  .copy { display:contents; } .hero { order:-1; text-align:center; } .cb, .logos { order:1; } }
+@media (max-width:640px) { .row { grid-template-columns:1fr; } .tel span { display:none; } .cb { padding:18px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hdr">
+    <span class="logo" aria-label="TriVision"><img class="logo__icon" src="../assets/brand/icon-navy.png" alt=""><img class="logo__word" src="../assets/brand/wordmark-ink.png" alt="trivision"></span>
+    <a class="tel" href="tel:+972522047906"><span>אביעד:</span> <bdi>052-204-7906</bdi></a>
+  </header>
+  <main class="main">
+    <div class="vid"><video controls playsinline preload="metadata" poster="../assets/img/poster-master.jpg" data-video>
+      <source src="../assets/video/b2b-master.mp4" type="video/mp4"></video></div>
+    <div class="copy">
+    <div class="hero">
+      <h1>ככה זה עובד</h1>
+      <p class="sub">מסך נייד שמתחבר ללפטופ בכבל אחד ומוסיף לו עד שלושה מסכים. בסוף היום הוא נכנס לתיק.</p>
+    </div>
+    <section class="cb" data-callback>
+      <form novalidate>
+        <h2>רוצים לשמוע איך זה יכול לעבוד אצלכם?</h2>
+        <p class="hint">אביעד יחזור אליך לשיחת היכרות קצרה.</p>
+        <div class="row">
+          <div class="f-name"><label for="n">שם</label><input id="n" name="name" autocomplete="name" maxlength="60"></div>
+          <div class="f-phone"><label for="p">טלפון</label><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></div>
+          <div class="f-company"><label for="c">חברה</label><input id="c" name="company" autocomplete="organization" maxlength="60"></div>
+        </div>
+        <button class="btn" type="submit">שאביעד יחזור אליי</button>
+        <p class="err" role="alert" aria-live="polite"></p>
+      </form>
+      <div class="done" role="status"><b>תודה, קיבלנו!</b>אביעד יחזור אליך בקרוב.</div>
+    </section>
+    <div class="logos"><p>עובדים עם המסכים שלנו</p><ul><li><img src="../assets/logos/ink/pwc.png" alt="PwC" style="--h:30px" loading="lazy"></li><li><img src="../assets/logos/ink/intel.png" alt="Intel" style="--h:26px" loading="lazy"></li><li><img src="../assets/logos/x.svg" alt="מיטב" style="--h:26px" loading="lazy"></li><li><img src="../assets/logos/ink/reichmanuni_svg.png" alt="אוניברסיטת רייכמן" style="--h:40px" loading="lazy"></li><li><img src="../assets/logos/ink/36.png" alt="HP" style="--h:26px" loading="lazy"></li></ul></div>
+    </div>
+  </main>
+</div>
+<script>
+/* Video page tracker (10.12). Same webhook and event names as landing v3 (track3.js), so n8n needs no change:
+   callback {name, phone, company, offer:'video'} always goes out (a typed phone = a person); with a ?t= token also
+   visit / video_play / video_50 / video_90 / tel_click. The page never decides who is human: n8n does (IP owner). */
+(function () {
+  var H = document.documentElement, ENDPOINT = H.getAttribute('data-endpoint') || null, PAGE = H.getAttribute('data-page');
+  var token = (new URLSearchParams(location.search).get('t') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || null;
+  var sid = Math.random().toString(36).slice(2, 10), sent = {}, t0 = Date.now(), inp = '';
+  var ctx = { tz: '', lang: navigator.language || '', wd: !!navigator.webdriver };
+  try { ctx.tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  ['pointermove', 'touchstart', 'keydown', 'wheel'].forEach(function (ev) {
+    addEventListener(ev, function (e) { if (!inp && e.isTrusted) inp = ev; }, { passive: true, once: true });
+  });
+  if (token) H.classList.add('has-token');
+  function post(name, extra) {
+    var x = { tz: ctx.tz, lang: ctx.lang, wd: ctx.wd, inp: inp, jump: false };
+    for (var k in (extra || {})) x[k] = extra[k];
+    var body = { event: name, t: token, page: PAGE, sid: sid, active_s: Math.round((Date.now() - t0) / 1000), scroll: 0, extra: x };
+    if (!ENDPOINT) { console.info('[video-track]', body); return true; }
+    if (!token && name !== 'callback') return true;
+    try { return navigator.sendBeacon(ENDPOINT, new URLSearchParams({ d: JSON.stringify(body) })); } catch (e) { return false; }
+  }
+  function once(name, extra) { if (sent[name]) return; sent[name] = 1; post(name, extra); }
+  once('visit');
+  var v = document.querySelector('[data-video]');
+  if (v) {
+    v.addEventListener('play', function () { once('video_play'); });
+    v.addEventListener('volumechange', function () { if (!v.muted && v.volume > 0) once('video_sound'); });
+    v.addEventListener('timeupdate', function () {
+      if (!v.duration) return; var p = v.currentTime / v.duration;
+      if (p >= .5) once('video_50'); if (p >= .9) once('video_90');
+    });
+  }
+  document.querySelectorAll('a[href^="tel:"]').forEach(function (a) { a.addEventListener('click', function () { post('tel_click'); }); });
+  var box = document.querySelector('[data-callback]'), f = box.querySelector('form'), err = box.querySelector('.err');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); err.textContent = '';
+    var name = (f.elements.name.value || '').trim(), company = (f.elements.company.value || '').trim();
+    var phone = (f.elements.phone.value || '').trim(), digits = phone.replace(/\D/g, '');
+    var okPhone = /^(0\d{8,9}|972\d{8,9})$/.test(digits);
+    f.elements.phone.setAttribute('aria-invalid', okPhone ? 'false' : 'true');
+    if (!token && !name) { err.textContent = 'ומה השם? כדי שאביעד ידע למי הוא חוזר.'; f.elements.name.focus(); return; }
+    if (!okPhone) { err.textContent = 'צריך מספר טלפון כדי שאביעד יוכל לחזור אליך.'; f.elements.phone.focus(); return; }
+    if (!token && !company) { err.textContent = 'ומאיזו חברה?'; f.elements.company.focus(); return; }
+    f.querySelector('.btn').disabled = true;
+    post('callback', { name: name.slice(0, 60), phone: phone.slice(0, 20), company: company.slice(0, 60), day_label: '', window: '', offer: 'video', qa: '' });
+    box.classList.add('is-done');
+  });
+})();
+</script>
+</body>
+</html>
